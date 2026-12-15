@@ -1,36 +1,22 @@
 {
-  "ceiling": 135,
+  "ceiling": 140,
   "models": {
-    "lotus": {
-      "faces": 65000
+    "plume": {
+      "faces": 70000,
+      "height": 1.82
     },
-    "gazelle": {
-      "game": true,
-      "faces": 25000
+    "sailor": {
+      "faces": 68000,
+      "height": 1.77
     },
-    "ibis": {
-      "game": true,
-      "faces": 24000
+    "baker": {
+      "faces": 68000,
+      "height": 1.65
     },
-    "scarab": {
-      "game": true,
-      "faces": 24000
-    },
-    "jackal": {
-      "game": true,
-      "faces": 25000
-    },
-    "stool": {
-      "game": true,
-      "faces": 23000
-    },
-    "chair": {
-      "game": true,
-      "faces": 29000
-    },
-    "granary": {
-      "game": true,
-      "faces": 29000
+    "porter": {
+      "faces": 67000,
+      "height": 1.78,
+      "walk": true
     }
   }
 }

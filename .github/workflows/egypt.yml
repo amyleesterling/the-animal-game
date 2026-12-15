@@ -1,0 +1,135 @@
+name: Egypt • royal workshops 01
+on:
+  push:
+    branches: [other-lives/egypt-court-v1]
+    paths: [court/batch.json]
+permissions:
+  contents: read
+jobs:
+  create:
+    if: github.run_attempt == 1
+    environment: MESHY_API_KEY
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        model: ["menkaure", "throne", "lady", "official"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create one asset
+        env:
+          MESHY_API_KEY: ${{ secrets.MESHY_API_KEY }}
+        run: python3 court/build.py ${{ matrix.model }}
+      - name: Pack source and animated models for transfer
+        if: always()
+        run: python3 court/pack.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.model }}-study
+          path: |
+            result/*.png
+            result/*.json
+            result/*.txt
+            result/*.sha256
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('rig-0.dat') != ''
+        with:
+          name: ${{ matrix.model }}-rig-0
+          path: rig-0.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('rig-1.dat') != ''
+        with:
+          name: ${{ matrix.model }}-rig-1
+          path: rig-1.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('rig-2.dat') != ''
+        with:
+          name: ${{ matrix.model }}-rig-2
+          path: rig-2.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('rig-3.dat') != ''
+        with:
+          name: ${{ matrix.model }}-rig-3
+          path: rig-3.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('source-0.dat') != ''
+        with:
+          name: ${{ matrix.model }}-source-0
+          path: source-0.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('source-1.dat') != ''
+        with:
+          name: ${{ matrix.model }}-source-1
+          path: source-1.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('source-2.dat') != ''
+        with:
+          name: ${{ matrix.model }}-source-2
+          path: source-2.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('source-3.dat') != ''
+        with:
+          name: ${{ matrix.model }}-source-3
+          path: source-3.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('walk-0.dat') != ''
+        with:
+          name: ${{ matrix.model }}-walk-0
+          path: walk-0.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('walk-1.dat') != ''
+        with:
+          name: ${{ matrix.model }}-walk-1
+          path: walk-1.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('walk-2.dat') != ''
+        with:
+          name: ${{ matrix.model }}-walk-2
+          path: walk-2.dat
+          compression-level: 0
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('walk-3.dat') != ''
+        with:
+          name: ${{ matrix.model }}-walk-3
+          path: walk-3.dat
+          compression-level: 0
+          retention-days: 30

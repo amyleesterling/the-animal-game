@@ -1,0 +1,6 @@
+{"ceiling":145,"models":{
+  "menkaure":{"ultra":true,"faces":108000,"height":1.88},
+  "throne":{"ultra":true,"faces":100000},
+  "lady":{"faces":69000,"height":1.69},
+  "official":{"faces":69000,"height":1.79,"walk":true}
+}}

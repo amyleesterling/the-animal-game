@@ -1,4 +1,4 @@
-name: Egypt • royal workshops 01
+name: Egypt • royal workshops 02
 on:
   push:
     branches: [other-lives/egypt-court-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        model: ["menkaure", "throne", "lady", "official"]
+        model: ["falcon", "coffer", "cat", "urn", "captain"]
     steps:
       - uses: actions/checkout@v4
         with:

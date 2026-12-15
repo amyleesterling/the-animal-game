@@ -16,24 +16,11 @@ jobs:
           github-token: ${{ github.token }}
       - run: |
           ls -lh
-          split -b 22M -d original.glb part
+          tail -c +92274689 original.glb > part04
+          sha256sum original.glb > original.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: receipt
-          path: task.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: first
-          path: part00
-      - uses: actions/upload-artifact@v4
-        with:
-          name: second
-          path: part01
-      - uses: actions/upload-artifact@v4
-        with:
-          name: third
-          path: part02
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fourth
-          path: part03
+          name: final-block
+          path: |
+            part04
+            original.sha256

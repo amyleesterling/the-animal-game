@@ -1,21 +1,33 @@
 {
-  "ceiling": 155,
+  "ceiling": 220,
   "models": {
-    "falcon": {
-      "faces": 47000
+    "queen": {
+      "ultra": true,
+      "height": 1.74,
+      "faces": 108000
     },
-    "coffer": {
-      "faces": 44000
+    "guard": {
+      "ultra": true,
+      "height": 1.85,
+      "faces": 88000
     },
-    "cat": {
-      "faces": 42000
+    "lotuslady": {
+      "faces": 74000,
+      "height": 1.65
     },
-    "urn": {
-      "faces": 47000
+    "steward": {
+      "faces": 74000,
+      "height": 1.71
     },
-    "captain": {
-      "faces": 68000,
-      "height": 1.76
+    "guardred": {
+      "faces": 80000,
+      "height": 1.87,
+      "walk": true
+    },
+    "bearer": {
+      "faces": 77000,
+      "height": 1.78,
+      "walk": true
     }
   }
 }

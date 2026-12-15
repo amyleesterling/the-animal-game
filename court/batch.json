@@ -1,35 +1,35 @@
 {
   "ceiling": 120,
   "models": {
-    "figs": {
+    "tilapia": {
       "game": true,
       "faces": 26000
     },
-    "wheat": {
+    "chalice": {
       "game": true,
       "faces": 26000
     },
-    "onions": {
+    "nilotic": {
       "game": true,
       "faces": 26000
     },
-    "catch": {
+    "hathor": {
       "game": true,
       "faces": 26000
     },
-    "sphinx": {
+    "stall": {
       "game": true,
       "faces": 26000
     },
-    "cobra": {
+    "kiln": {
       "game": true,
       "faces": 26000
     },
-    "horus": {
+    "landing": {
       "game": true,
       "faces": 26000
     },
-    "djed": {
+    "step": {
       "game": true,
       "faces": 26000
     }

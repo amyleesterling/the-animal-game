@@ -1,20 +1,36 @@
 {
-  "ceiling": 75,
+  "ceiling": 135,
   "models": {
-    "lion": {
+    "lotus": {
       "faces": 65000
     },
-    "monkey": {
+    "gazelle": {
       "game": true,
-      "faces": 24500
+      "faces": 25000
     },
-    "hippo": {
+    "ibis": {
       "game": true,
-      "faces": 19500
+      "faces": 24000
     },
-    "scribe": {
+    "scarab": {
       "game": true,
-      "faces": 27000
+      "faces": 24000
+    },
+    "jackal": {
+      "game": true,
+      "faces": 25000
+    },
+    "stool": {
+      "game": true,
+      "faces": 23000
+    },
+    "chair": {
+      "game": true,
+      "faces": 29000
+    },
+    "granary": {
+      "game": true,
+      "faces": 29000
     }
   }
 }

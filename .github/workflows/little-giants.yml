@@ -1,9 +1,9 @@
 name: Little Giants Cobalt
 on:
   push:
-    tags: [little-giants-cobalt-v1]
+    tags: [little-giants-cobalt-display]
 permissions:
-  contents: read
+  contents: write
 jobs:
   generate:
     if: github.run_attempt == 1
@@ -17,8 +17,6 @@ jobs:
         animal: [cobalt]
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - name: Create one textured model
         env:
           MESHY_API_KEY: ${{ secrets.MESHY_API_KEY }}
@@ -31,3 +29,10 @@ jobs:
           name: ${{ matrix.animal }}
           path: result/
           retention-days: 90
+      - name: Preserve textured source model
+        run: |
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add -f result/cobalt.glb result/preview.png
+          git commit -m "Store Cobalt's display model and preview"
+          git push origin HEAD:refs/heads/other-lives/cobalt-display-source

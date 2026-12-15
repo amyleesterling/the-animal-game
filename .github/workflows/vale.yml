@@ -1,7 +1,7 @@
 name: Cloudberry Vale · textured unicorns
 on:
   push:
-    branches: [other-lives/vale-m10-v2]
+    branches: [other-lives/vale-m10-v4]
     paths: [.github/workflows/vale.yml]
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        animal: [prism, nereid, lark]
+        animal: [sprinkles, duckling, mallow]
     steps:
       - uses: actions/checkout@v4
         with:

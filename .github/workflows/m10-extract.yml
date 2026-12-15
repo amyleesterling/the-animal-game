@@ -1,4 +1,4 @@
-name: Extract only the M10 web assets
+name: Preserve the full-resolution M10 source
 on:
   push:
     branches: [other-lives/raspberry-v1]
@@ -16,11 +16,11 @@ jobs:
           github-token: ${{ github.token }}
       - run: |
           ls -lh
-          split -b 22M -d raspberry.glb part
+          split -b 22M -d original.glb part
       - uses: actions/upload-artifact@v4
         with:
-          name: previews
-          path: '*.png'
+          name: receipt
+          path: task.txt
       - uses: actions/upload-artifact@v4
         with:
           name: first

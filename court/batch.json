@@ -1,33 +1,20 @@
 {
-  "ceiling": 220,
+  "ceiling": 75,
   "models": {
-    "queen": {
-      "ultra": true,
-      "height": 1.74,
-      "faces": 108000
+    "lion": {
+      "faces": 65000
     },
-    "guard": {
-      "ultra": true,
-      "height": 1.85,
-      "faces": 88000
+    "monkey": {
+      "game": true,
+      "faces": 24500
     },
-    "lotuslady": {
-      "faces": 74000,
-      "height": 1.65
+    "hippo": {
+      "game": true,
+      "faces": 19500
     },
-    "steward": {
-      "faces": 74000,
-      "height": 1.71
-    },
-    "guardred": {
-      "faces": 80000,
-      "height": 1.87,
-      "walk": true
-    },
-    "bearer": {
-      "faces": 77000,
-      "height": 1.78,
-      "walk": true
+    "scribe": {
+      "game": true,
+      "faces": 27000
     }
   }
 }

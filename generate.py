@@ -4,7 +4,7 @@ data = pathlib.Path('references', sys.argv[1]+'.png').read_bytes()
 args = dict(image_url='data:image/png;base64,'+base64.b64encode(data).decode(),
             ai_model='meshy-7.5',texture_model='meshy-7',texture_resolution='2k',
             enable_pbr=True,should_texture=True,should_remesh=True,save_pre_remeshed_model=False,
-            target_polycount=65000 if sys.argv[1]=='amber' else 40000,topology='triangle',multi_view_thumbnails=True,
+            target_polycount=65000 if sys.argv[1]=='cobalt' else 40000,topology='triangle',multi_view_thumbnails=True,
             image_enhancement=False,thumbnail_resolution=512,target_formats=['glb'])
 api = 'https://api.meshy.ai/openapi/v2/'
 headers = {'Authorization':'Bearer '+os.environ['MESHY_API_KEY']}

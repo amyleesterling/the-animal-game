@@ -1,26 +1,33 @@
-name: Retrieve the one approved Little Giants web models
+name: Little Giants 13 families
 on:
   push:
-    branches: [other-lives/raptors-v1]
+    tags: [little-giants-floodplain-v1]
 permissions:
-  actions: read
-  contents: write
+  contents: read
 jobs:
-  models:
+  generate:
     if: github.run_attempt == 1
+    environment: MESHY_API_KEY
     runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        animal: [stego, stegokid, anky, ankykid, para, parakid, dilo, dilokid, psitta, psittakid, pachy, pachykid, brachio, brachiokid, maia, maiakid, theri, therikid, deino, deinokid, spino, spinokid, sino, sinokid, micro, microkid]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
         with:
-          github-token: ${{ github.token }}
-          run-id: 49576678053
-          path: models
-      - run: |
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config user.name "github-actions[bot]"
-          for name in pip; do
-            git add -f "models/$name/$name.glb" "models/$name/preview.png"
-          done
-          git commit -m "Preserve the approved Velociraptor family meshes and thumbnails"
-          git push origin HEAD:refs/heads/other-lives/pip-model-v2
+          persist-credentials: false
+      - name: Create one textured model
+        env:
+          MESHY_API_KEY: ${{ secrets.MESHY_API_KEY }}
+        run: |
+          mkdir result
+          python3 generate.py ${{ matrix.animal }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.animal }}
+          path: result/
+          retention-days: 90

@@ -1,7 +1,7 @@
-name: Little Giants mother and hatchling models
+name: Little Giants forest models
 on:
   push:
-    tags: [little-giants-meshes-v1]
+    tags: [little-giants-forest-v1]
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        animal: [crest, chick, runner, stripe, frill, calf]
+        animal: [buttress, magnolia, cycad]
     steps:
       - uses: actions/checkout@v4
         with:

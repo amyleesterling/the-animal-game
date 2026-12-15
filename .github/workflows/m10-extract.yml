@@ -1,0 +1,39 @@
+name: Extract only the M10 web assets
+on:
+  push:
+    branches: [other-lives/raspberry-v1]
+    paths: [.github/workflows/m10-extract.yml]
+permissions:
+  actions: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: raspberry
+          run-id: 49447195871
+          github-token: ${{ github.token }}
+      - run: |
+          ls -lh
+          split -b 22M -d raspberry.glb part
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: '*.png'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first
+          path: part00
+      - uses: actions/upload-artifact@v4
+        with:
+          name: second
+          path: part01
+      - uses: actions/upload-artifact@v4
+        with:
+          name: third
+          path: part02
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fourth
+          path: part03

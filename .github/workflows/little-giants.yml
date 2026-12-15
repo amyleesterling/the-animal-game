@@ -1,7 +1,7 @@
-name: Little Giants T. rex family
+name: Little Giants Velociraptor family
 on:
   push:
-    tags: [little-giants-rex-v1]
+    tags: [little-giants-raptors-v1]
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        animal: [amber, cinnamon, pepper, honey]
+        animal: [sorrel, pip, fern]
     steps:
       - uses: actions/checkout@v4
         with:

@@ -23,15 +23,26 @@ jobs:
               def redirect_request(self, *args):
                   return None
           client = urllib.request.build_opener(NoRedirect)
-          req = urllib.request.Request("https://api.meshy.ai/openapi/v2/balance",
-                                       headers={"Authorization": "Bearer " + key})
-          try:
-              with client.open(req, timeout=20) as response:
-                  if not isinstance(json.load(response).get("balance"), int):
-                      raise SystemExit("Unexpected balance response")
-          except urllib.error.HTTPError as err:
-              raise SystemExit(f"Meshy HTTP {err.code}")
-          except Exception:
-              raise SystemExit("Request failed")
-          print("Meshy authenticated. No generation requested.")
+          candidates = ['0195b3ea-10c5-7c38-97fe-b4ad88255ce5', '0195eed9-c461-7d1e-b2b4-545d015bfc14', '019b5c17-f007-714a-b970-57b56b3a8ff7', '019b67f7-a5c7-7be5-a4ad-b4ab60265851', '019b67f7-bd34-7596-96ab-699781a6079e', '019b67fb-2f00-7c3e-acb2-12faf8007a06', '019bd693-4fdb-7dd0-8203-b5fab696e8a8', '019c1dd1-d14b-776a-aac5-bb514b0cc73a', '019c5bff-5603-7e32-bfea-5ac320b7bf9f', '019c6265-0402-77ba-b397-7e8704c8dc9c', '019d1603-ff62-7a3f-975c-592ce50c5cb8', '019d30dc-9993-7bee-9a00-5d7530c9c0f2', '019f5e54-c830-70f1-8ec6-9ab197eda1a2', '01a01db3-1095-7201-a02e-5b79eed4fa13', '1e50e27d-a8f8-42ab-a4a9-e5141ae1390c']
+          matches = set()
+          usable = set()
+          for page in range(1, 11):
+              req = urllib.request.Request(
+                  f"https://api.meshy.ai/openapi/v2/tasks?page_size=100&page_num={page}",
+                  headers={"Authorization": "Bearer " + key})
+              try:
+                  with client.open(req, timeout=15) as response:
+                      result = json.load(response)
+              except urllib.error.HTTPError as err:
+                  raise SystemExit(f"Meshy HTTP {err.code}")
+              except Exception:
+                  raise SystemExit("Request failed")
+              for item in result["data"]:
+                  if item["id"] in candidates:
+                      matches.add(item["id"])
+                      if ((item.get("output") or {}).get("model_urls") or {}).get("glb"):
+                          usable.add(item["id"])
+              if not result["has_more"]:
+                  break
+          print(f"Collection matches {len(matches)} of 15, with GLB links {len(usable)}, more pages {bool(result['has_more'])}")
           PY

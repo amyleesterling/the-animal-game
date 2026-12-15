@@ -1,7 +1,7 @@
-name: Little Giants forest models
+name: Little Giants T. rex family
 on:
   push:
-    tags: [little-giants-forest-v1]
+    tags: [little-giants-rex-v1]
 permissions:
   contents: read
 jobs:
@@ -12,9 +12,9 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 4
       matrix:
-        animal: [buttress, magnolia, cycad]
+        animal: [amber, cinnamon, pepper, honey]
     steps:
       - uses: actions/checkout@v4
         with:

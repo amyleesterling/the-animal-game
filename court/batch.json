@@ -1,37 +1,37 @@
 {
-  "ceiling": 120,
+  "ceiling": 164,
   "models": {
-    "tilapia": {
-      "game": true,
-      "faces": 26000
+    "harpist": {
+      "faces": 79000,
+      "height": 1.7,
+      "actions": [
+        41,
+        415
+      ]
     },
-    "chalice": {
-      "game": true,
-      "faces": 26000
+    "flutist": {
+      "faces": 78000,
+      "height": 1.78,
+      "actions": [
+        47,
+        25
+      ]
     },
-    "nilotic": {
-      "game": true,
-      "faces": 26000
+    "dockworker": {
+      "faces": 74000,
+      "height": 1.84,
+      "actions": [
+        28,
+        338
+      ]
     },
-    "hathor": {
-      "game": true,
-      "faces": 26000
-    },
-    "stall": {
-      "game": true,
-      "faces": 26000
-    },
-    "kiln": {
-      "game": true,
-      "faces": 26000
-    },
-    "landing": {
-      "game": true,
-      "faces": 26000
-    },
-    "step": {
-      "game": true,
-      "faces": 26000
+    "grainseller": {
+      "faces": 77000,
+      "height": 1.68,
+      "actions": [
+        313,
+        56
+      ]
     }
   }
 }

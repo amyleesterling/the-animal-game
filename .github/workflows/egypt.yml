@@ -1,4 +1,4 @@
-name: Egypt • royal workshops 11
+name: Egypt • royal workshops 12
 on:
   push:
     branches: [other-lives/egypt-court-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        model: ["tilapia", "chalice", "nilotic", "hathor", "stall", "kiln", "landing", "step"]
+        model: ["harpist", "flutist", "dockworker", "grainseller"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -103,33 +103,33 @@ jobs:
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('walk-0.dat') != ''
+        if: always() && hashFiles('motion-0.dat') != ''
         with:
-          name: ${{ matrix.model }}-walk-0
-          path: walk-0.dat
+          name: ${{ matrix.model }}-motion-0
+          path: motion-0.dat
           compression-level: 0
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('walk-1.dat') != ''
+        if: always() && hashFiles('motion-1.dat') != ''
         with:
-          name: ${{ matrix.model }}-walk-1
-          path: walk-1.dat
+          name: ${{ matrix.model }}-motion-1
+          path: motion-1.dat
           compression-level: 0
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('walk-2.dat') != ''
+        if: always() && hashFiles('motion-2.dat') != ''
         with:
-          name: ${{ matrix.model }}-walk-2
-          path: walk-2.dat
+          name: ${{ matrix.model }}-motion-2
+          path: motion-2.dat
           compression-level: 0
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('walk-3.dat') != ''
+        if: always() && hashFiles('motion-3.dat') != ''
         with:
-          name: ${{ matrix.model }}-walk-3
-          path: walk-3.dat
+          name: ${{ matrix.model }}-motion-3
+          path: motion-3.dat
           compression-level: 0
           retention-days: 30

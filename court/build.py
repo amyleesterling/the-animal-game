@@ -21,10 +21,15 @@ issued = 0
 
 
 def price(item):
-    return (15 if item.get('game') else 35 if item.get('ultra') else 30) + (5 if item.get('height') else 0)
+    return 30 + 5 + len(item['actions'])*3
 
 
-assert sum(price(item) for item in plan['models'].values()) == plan['ceiling']
+# Each action is billed separately. Only this one group of four new roles
+# can use the allowance, with no retries on a create request.
+assert set(plan['models']) == {'harpist','flutist','dockworker','grainseller'}
+assert all(item['height'] and len(item['actions']) == 2 and not item.get('ultra')
+           for item in plan['models'].values())
+assert sum(price(item) for item in plan['models'].values()) == plan['ceiling'] == 164
 
 
 def create(kind, parameters, cost):
@@ -63,6 +68,8 @@ def create(kind, parameters, cost):
             receipt = {k:job.get(k) for k in ['id','status','consumed_credits','type']}
             (out/(kind+'.json')).write_text(json.dumps(receipt))
             print(kind, status, 'credits', receipt['consumed_credits'], flush=True)
+            if receipt['consumed_credits'] != cost:
+                raise SystemExit('Review the bill before starting another task')
             if status != 'SUCCEEDED':
                 raise SystemExit('Task did not succeed')
             return job_id, job['output']
@@ -96,15 +103,16 @@ if asset.get('ultra'):
     parameters['geometry_resolution'] = '2k'
 if asset.get('height'):
     parameters['pose_mode'] = 'a-pose'
-generated, files = create('image-to-3d',parameters,price(asset)-(5 if asset.get('height') else 0))
+generated, files = create('image-to-3d',parameters,30)
 save('preview.png',files.get('thumbnail_url'))
 for side,url in (files.get('thumbnail_urls') or {}).items():
     if side in ('front','back','left','right'):
         save(side+'.png',url)
 save(name+'.glb',files['model_urls']['glb'])
 if asset.get('height'):
-    _,rig = create('rigging',dict(input_task_id=generated,height_meters=asset['height'],
+    rig_id,rig = create('rigging',dict(input_task_id=generated,height_meters=asset['height'],
                                   skeleton_template='mixamo',include_fingers=True),5)
     save('rig.glb',rig['rigged_character_glb_url'])
-    if asset.get('walk'):
-        save('walk.glb',(rig.get('basic_animations') or {}).get('walking_glb_url'))
+    actions = asset['actions']
+    _,motion = create('animations',dict(rig_task_id=rig_id,action_ids=actions),3*len(actions))
+    save('motion.glb',motion['animation_glb_url'])

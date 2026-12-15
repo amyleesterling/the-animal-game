@@ -6,7 +6,7 @@ import json
 # Keep the large original, rig and walk separable for bandwidth-limited clients.
 path=Path('result')
 for g in list(path.glob('*.glb')):
-    group=g.stem if g.stem in ('walk','rig') else 'source'
+    group=g.stem if g.stem in ('motion','rig') else 'source'
     pack=io.BytesIO()
     with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED,compresslevel=4) as z:
         z.write(g,arcname=g.name)

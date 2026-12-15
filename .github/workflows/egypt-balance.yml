@@ -1,0 +1,41 @@
+name: Egypt • check current asset allowance
+on:
+  push:
+    branches: [other-lives/egypt-court-v1]
+    paths: [.github/workflows/egypt-balance.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.run_attempt == 1
+    environment: MESHY_API_KEY
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the balance without publishing account information
+        env:
+          MESHY_API_KEY: ${{ secrets.MESHY_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time, requests
+          session = requests.get('https://api.meshy.ai/openapi/v2/balance', headers={
+              'Authorization':'Bearer '+os.environ['MESHY_API_KEY']
+          }, timeout=20, allow_redirects=False)
+          if session.status_code != 200:
+              raise SystemExit('Balance HTTP '+str(session.status_code))
+          data = session.json()
+          fields = ['balance','monthly_credits','permanent_credits','monthly_resets_at']
+          totals = {k: int(data[k]) if data.get(k) is not None else None for k in fields}
+          totals['time'] = int(time.time())
+          subprocess.run(['openssl','pkeyutl','-encrypt','-pubin','-inkey','court/balance.pub',
+                          '-pkeyopt','rsa_padding_mode:oaep','-pkeyopt','rsa_oaep_md:sha256','-out','summary.bin'],
+                         input=json.dumps(totals).encode(), check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: summary
+          path: summary.bin
+          retention-days: 1

@@ -99,11 +99,12 @@ def rig(name):
         if flyer:
             for j,stem in enumerate(['Wing','Hind']):
                 start=shoulder if not j else hip
-                reach=np.max(abs(x))*(.95 if not j else .58)
+                reach=np.max(abs(x[right]))*(.95 if not j else .39)
                 chain('Pelvis',[side+stem,side+stem+'Tip'],[(start,top,.07*sign),
                   (start-.08,top,sign*reach*.55),(start-.17,top,sign*reach)])
                 mask=smooth(abs(x),.09,.25)*right
                 m=smooth(z+np.maximum(0,abs(x)-.23)*.53,(hip+shoulder)/2-.07,(hip+shoulder)/2+.07)
+                m=np.maximum(m,smooth(abs(x),.33,.55)*smooth(y,.30,.57))
                 blend=smooth(abs(x)/reach,.41,.62)
                 overlay(mask*(1-m if j else m),{side+stem:1-blend,side+stem+'Tip':blend})
             continue

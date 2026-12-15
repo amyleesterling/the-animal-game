@@ -1,4 +1,4 @@
-name: Egypt • royal workshops 07
+name: Egypt • royal workshops 08
 on:
   push:
     branches: [other-lives/egypt-court-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        model: ["duck", "bust", "bread", "sandal", "fruit", "barque", "blooms", "ram"]
+        model: ["frog", "croc", "goose", "turtle", "hedgehog", "hare", "calf", "baboon"]
     steps:
       - uses: actions/checkout@v4
         with:

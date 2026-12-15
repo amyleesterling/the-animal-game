@@ -1,35 +1,35 @@
 {
   "ceiling": 120,
   "models": {
-    "duck": {
+    "frog": {
       "game": true,
       "faces": 26000
     },
-    "bust": {
+    "croc": {
       "game": true,
       "faces": 26000
     },
-    "bread": {
+    "goose": {
       "game": true,
       "faces": 26000
     },
-    "sandal": {
+    "turtle": {
       "game": true,
       "faces": 26000
     },
-    "fruit": {
+    "hedgehog": {
       "game": true,
       "faces": 26000
     },
-    "barque": {
+    "hare": {
       "game": true,
       "faces": 26000
     },
-    "blooms": {
+    "calf": {
       "game": true,
       "faces": 26000
     },
-    "ram": {
+    "baboon": {
       "game": true,
       "faces": 26000
     }

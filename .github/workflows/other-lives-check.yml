@@ -1,0 +1,37 @@
+name: Verify Meshy access for Other Lives
+on:
+  push:
+    branches: [other-lives/meshy-check]
+    paths: [.github/workflows/other-lives-check.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: MESHY_API_KEY
+    steps:
+      - name: Check access without generating models or logging account data
+        env:
+          MESHY_API_KEY: ${{ secrets.MESHY_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error
+          key = os.environ.get("MESHY_API_KEY")
+          if not key:
+              raise SystemExit("Missing Meshy secret")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          client = urllib.request.build_opener(NoRedirect)
+          req = urllib.request.Request("https://api.meshy.ai/openapi/v2/balance",
+                                       headers={"Authorization": "Bearer " + key})
+          try:
+              with client.open(req, timeout=20) as response:
+                  if not isinstance(json.load(response).get("balance"), int):
+                      raise SystemExit("Unexpected balance response")
+          except urllib.error.HTTPError as err:
+              raise SystemExit(f"Meshy HTTP {err.code}")
+          except Exception:
+              raise SystemExit("Request failed")
+          print("Meshy authenticated. No generation requested.")
+          PY

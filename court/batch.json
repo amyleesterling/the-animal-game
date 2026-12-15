@@ -1,35 +1,35 @@
 {
   "ceiling": 120,
   "models": {
-    "miller": {
+    "figs": {
       "game": true,
       "faces": 26000
     },
-    "brewer": {
+    "wheat": {
       "game": true,
       "faces": 26000
     },
-    "porteress": {
+    "onions": {
       "game": true,
       "faces": 26000
     },
-    "potter": {
+    "catch": {
       "game": true,
       "faces": 26000
     },
-    "donkey": {
+    "sphinx": {
       "game": true,
       "faces": 26000
     },
-    "goat": {
+    "cobra": {
       "game": true,
       "faces": 26000
     },
-    "dog": {
+    "horus": {
       "game": true,
       "faces": 26000
     },
-    "ox": {
+    "djed": {
       "game": true,
       "faces": 26000
     }

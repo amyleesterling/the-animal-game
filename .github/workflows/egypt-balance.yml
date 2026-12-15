@@ -1,4 +1,4 @@
-name: Egypt • check current asset allowance
+name: Egypt • reconcile completed jobs
 on:
   push:
     branches: [other-lives/egypt-court-v1]

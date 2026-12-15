@@ -1,0 +1,34 @@
+name: Cloudberry Vale · textured unicorns
+on:
+  push:
+    branches: [other-lives/vale-m10-v1]
+    paths: [.github/workflows/vale.yml]
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.run_attempt == 1
+    environment: MESHY_API_KEY
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        animal: [briar, thistle, vesper]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create one textured model
+        env:
+          MESHY_API_KEY: ${{ secrets.MESHY_API_KEY }}
+        run: |
+          mkdir result
+          python3 generate.py ${{ matrix.animal }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.animal }}
+          path: result/
+          retention-days: 90

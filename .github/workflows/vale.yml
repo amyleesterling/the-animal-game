@@ -1,4 +1,4 @@
-name: Cloudberry Vale · Ondine of Pearl Lagoon
+name: Cloudberry Vale · Two kingfishers at Wildrose
 on:
   push:
     branches: [other-lives/vale-royal-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        animal: [ondine]
+        animal: [kingfisher, skipper]
     steps:
       - uses: actions/checkout@v4
         with:

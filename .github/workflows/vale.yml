@@ -1,4 +1,4 @@
-name: Cloudberry Vale · Two kingfishers at Wildrose
+name: Cloudberry Vale · Family at Foxglove Hollow
 on:
   push:
     branches: [other-lives/vale-royal-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        animal: [kingfisher, skipper]
+        animal: [vixen, foxkit]
     steps:
       - uses: actions/checkout@v4
         with:

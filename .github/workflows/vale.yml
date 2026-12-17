@@ -1,4 +1,4 @@
-name: Cloudberry Vale · Starlight Grotto moon owlet
+name: Cloudberry Vale · Rose’s guests 1–6 of 31
 on:
   push:
     branches: [other-lives/vale-royal-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        animal: [moonowlet]
+        animal: [pippa, hugo, meringue, picocrab, gingham, purl]
     steps:
       - uses: actions/checkout@v4
         with:

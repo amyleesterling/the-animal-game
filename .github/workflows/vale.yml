@@ -1,4 +1,4 @@
-name: Cloudberry Vale · Rose’s guests 15–22 of 31
+name: Cloudberry Vale · Rose’s guests 23–31 of 31
 on:
   push:
     branches: [other-lives/vale-royal-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        animal: [sorbet, spindle, nectarine, plum, ginkgo, lumi, fable, sonora]
+        animal: [cadence, minuet, carmine, tango, sorrel, miette, atlas, bento, locket]
     steps:
       - uses: actions/checkout@v4
         with:

@@ -1,4 +1,4 @@
-name: Cloudberry Vale · Rose’s guests 1–6 of 31
+name: Cloudberry Vale · Rose’s guests 7–14 of 31
 on:
   push:
     branches: [other-lives/vale-royal-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        animal: [pippa, hugo, meringue, picocrab, gingham, purl]
+        animal: [sonnet, capri, verbena, lian, tindra, aster, calypso, vienna]
     steps:
       - uses: actions/checkout@v4
         with:

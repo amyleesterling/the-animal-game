@@ -1,4 +1,4 @@
-name: Cloudberry Vale · Miso and Kelpie at Rainbow Shore
+name: Cloudberry Vale · Sky Post hummingbird for Ribbon Isles
 on:
   push:
     branches: [other-lives/vale-royal-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        animal: [miso, kelpie]
+        animal: [postbird]
     steps:
       - uses: actions/checkout@v4
         with:

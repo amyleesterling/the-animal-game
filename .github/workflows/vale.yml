@@ -1,4 +1,4 @@
-name: Cloudberry Vale · Family at Foxglove Hollow
+name: Cloudberry Vale · Miso and Kelpie at Rainbow Shore
 on:
   push:
     branches: [other-lives/vale-royal-v1]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        animal: [vixen, foxkit]
+        animal: [miso, kelpie]
     steps:
       - uses: actions/checkout@v4
         with:

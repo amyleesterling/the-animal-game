@@ -1,7 +1,7 @@
-name: Little Giants Cobalt
+name: Little Giants Amber Coast skull
 on:
   push:
-    tags: [little-giants-cobalt-display]
+    tags: [little-giants-amber-cove-skull]
 permissions:
   contents: write
 jobs:
@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        animal: [cobalt]
+        animal: [tricranium]
     steps:
       - uses: actions/checkout@v4
       - name: Create one textured model
@@ -33,6 +33,6 @@ jobs:
         run: |
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git add -f result/cobalt.glb result/preview.png
-          git commit -m "Store Cobalt's display model and preview"
-          git push origin HEAD:refs/heads/other-lives/cobalt-display-source
+          git add -f result/tricranium.glb result/task.txt result/preview.png
+          git commit -m "Store the sun-bleached Triceratops cranium and preview"
+          git push origin HEAD:refs/heads/other-lives/amber-cove-skull-source
